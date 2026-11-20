@@ -6,6 +6,7 @@ import Image from "next/image";
 import FadeUp from "../../components/FadeUp";
 import ApproachDeepDive, { type DeepDive } from "../../components/ApproachDeepDive";
 import Footer from "../../components/Footer";
+import SectionNav from "../../components/SectionNav";
 import { getProjectBySlug } from "../../../sanity/queries";
 
 type Params = Promise<{ slug: string }>;
@@ -286,22 +287,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </section>
 
         {/* ── Section anchor nav ── */}
-        <div className="sticky top-[72px] z-40 border-y border-[#e5eaeb] bg-[#f5f5f7]/95 backdrop-blur-md">
-          <div className="max-w-6xl mx-auto px-6">
-            <ul className="flex gap-8 overflow-x-auto py-4 scrollbar-none">
-              {sectionAnchors.map((s) => (
-                <li key={s.id} className="shrink-0">
-                  <a
-                    href={`#${s.id}`}
-                    className="text-xs uppercase tracking-widest text-[#6b7280] hover:text-[#1a1a1a] transition-colors"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <SectionNav sections={sectionAnchors} />
 
         {/* ── My Role ── */}
         <section id="role" className="max-w-6xl mx-auto px-6 py-24">
