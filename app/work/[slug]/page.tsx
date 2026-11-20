@@ -22,7 +22,7 @@ type ApproachItem = { _key: string; title: string; body: string; detail?: string
 type CardItem = { key: string; body: string };
 
 // Deep-dive content for the first Approach card ("Simplified user flows").
-// Attached to card index 0 below so it opens the rich case-study modal.
+// Attached to item 0 below and rendered inline in the Approach section.
 const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
   goals: [
     "Make an unconfirmed event feel concrete",
@@ -41,7 +41,7 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
   flow: [
     {
       title: "Trending",
-      body: "See where momentum is building — a live ranking of the artists and cities closest to turning demand into a real date.",
+      body: "See where momentum is building — artists and cities closest to a real date.",
       image: "/tootoot/dd-flow-trending-v2.png",
     },
     {
@@ -110,31 +110,31 @@ const fallback = {
       _key: "1",
       title: "Simplified user flows",
       body: "I designed clear pathways for key actions such as discovering events, expressing interest, and tracking demand — reducing friction in a relatively unfamiliar concept.",
-      detail: "Starting from user research findings, I mapped out the core journeys — discovering an artist, expressing demand, and tracking progress toward a confirmed event. Each flow was stress-tested against edge cases: what happens when demand stalls? When an event gets cancelled? I ran two rounds of flow reviews with stakeholders, cutting unnecessary steps and consolidating screens wherever the mental model allowed. The result was a set of tight, predictable flows that required minimal onboarding.",
+      detail: "Starting from user research findings, I mapped out the core journeys — discovering an artist, expressing demand, and tracking progress toward a confirmed event. Each flow was stress-tested against edge cases: what happens when demand stalls? When an event gets cancelled? I ran two rounds of flow reviews with stakeholders, cutting unnecessary steps and consolidating screens wherever the mental model allowed.",
     },
     {
       _key: "2",
       title: "Visual hierarchy & dark UI system",
       body: "I created a modern interface aligned with the music and events domain, using contrast and spacing to guide attention and highlight key actions.",
-      detail: "I chose a dark-first palette anchored in deep blacks and warm accents — deliberate references to the venue and live music world. Typography was set at a generous scale to create energy on the screen, with a strict hierarchy: primary actions always the largest and brightest element in view. Every component was built with a contrast-first mindset, ensuring readability under various ambient lighting conditions — important for a product used in real-world event contexts.",
+      detail: "I chose a dark-first palette anchored in deep blacks and warm accents — deliberate references to the venue and live music world. Typography was set at a generous scale to create energy on the screen, with a strict hierarchy: primary actions always the largest and brightest element in view.",
     },
     {
       _key: "3",
       title: "System thinking",
       body: "Instead of designing isolated screens, I focused on building a coherent system of components and patterns, ensuring consistency across the platform.",
-      detail: "Rather than designing page by page, I built a shared component library from the first sprint — buttons, cards, status indicators, navigation patterns. This meant that as new screens were added, they assembled from proven pieces rather than reinventing solutions. It also dramatically reduced handoff complexity: engineers had a single source of truth for every interactive state, spacing rule, and colour token. The system was documented directly in Figma with annotated variants and usage notes.",
+      detail: "Rather than designing page by page, I built a shared component library from the first sprint — buttons, cards, status indicators, navigation patterns. New screens assembled from proven pieces, and engineers had a single source of truth for every interactive state, spacing rule, and colour token.",
     },
     {
       _key: "4",
       title: "Bridging exploration and action",
       body: "Special attention was given to connecting browsing behavior (exploring artists/events) with meaningful actions (supporting or attending events).",
-      detail: "A key tension in the product was the gap between passive discovery (scrolling artists and cities) and active participation (adding a tootoot, inviting friends). I introduced persistent contextual CTAs that surfaced at natural pause points in the browsing experience, without feeling interruptive. Progress indicators on artist pages showed how close an event was to being confirmed, creating a low-effort but emotionally resonant nudge to take action.",
+      detail: "I introduced persistent contextual CTAs that surfaced at natural pause points in the browsing experience, without feeling interruptive. Progress indicators on artist pages showed how close an event was to being confirmed — a low-effort but emotionally resonant nudge to take action.",
     },
     {
       _key: "5",
       title: "Design for uncertainty",
       body: "I explored ways to communicate event status, demand levels, and progress clearly — helping users understand where they are in the journey.",
-      detail: "The biggest design challenge was helping users understand and trust a product where the main promise — a confirmed event — might never materialise. I developed a clear status system with four states (Gathering demand, Almost there, Confirmed, and Closed) each with distinct visual language and microcopy. Tone of voice played a critical role: language was kept optimistic and community-framed rather than transactional, reducing the perceived risk of participating in an unconfirmed event.",
+      detail: "I developed a clear status system with four states — Gathering demand, Almost there, Confirmed, and Closed — each with distinct visual language and microcopy. Language stayed optimistic and community-framed rather than transactional, reducing the perceived risk of joining an unconfirmed event.",
     },
   ] as ApproachItem[],
   impactIntro:
@@ -415,7 +415,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <section id="approach" className="border-t border-[#e5eaeb] py-24">
           <div className="max-w-6xl mx-auto px-6">
             <FadeUp>
-              <div className="mb-12">
+              <div className="mb-14">
                 <p className="text-xs uppercase tracking-widest text-[#6b7280] mb-4">
                   How I worked
                 </p>
