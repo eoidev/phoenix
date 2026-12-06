@@ -12,6 +12,12 @@ export const project = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: "headline",
+      title: "Headline",
+      type: "string",
+      description: "Large statement at the top of the case study. Falls back to the title when empty.",
+    }),
+    defineField({
       name: "slug",
       title: "Slug",
       type: "slug",

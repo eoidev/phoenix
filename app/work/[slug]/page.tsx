@@ -89,11 +89,11 @@ function extractParagraphs(blocks: Block[] | null | undefined): string[] {
 
 const fallback = {
   title: "Tootoot",
+  headline: "Turning fan demand into live concerts",
   category: "Product Design",
   description:
     "Fan-driven concert demand platform enabling users to drive event bookings in their city.",
   tags: ["Product Design", "UX Research", "Design System", "Mobile"],
-  imageUrl: null as string | null,
   roleParagraphs: [
     "I worked as a Product Designer responsible for shaping both the user experience and visual direction of the Tootoot platform. My scope covered the full design lifecycle — from early concept exploration and UX flows to high-fidelity UI and interaction design.",
     "I collaborated closely with stakeholders to translate the product vision into a cohesive experience, focusing on creating an intuitive interface that supports both fan engagement and event discovery.",
@@ -168,6 +168,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   const sd = sanityData as {
     title?: string;
+    headline?: string | null;
     category?: string;
     description?: string;
     tags?: string[];
@@ -186,10 +187,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   // Derive display data
   const title = sd?.title ?? fallback.title;
+  // Hero headline; falls back to the project title when no headline is set in Sanity.
+  const headline = sd ? sd.headline || title : fallback.headline;
   const category = sd?.category ?? fallback.category;
   const description = sd?.description ?? fallback.description;
   const tags: string[] = sd?.tags ?? fallback.tags;
-  const imageUrl = sd?.imageUrl ?? fallback.imageUrl;
   const keyVisualUrl = sd?.keyVisualUrl ?? null;
   const platformConceptText = sd?.platformConceptText ?? null;
   const screens = [
@@ -247,39 +249,25 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <section className="pt-32 md:pt-52 pb-20">
           <div className="max-w-6xl mx-auto px-6">
             <FadeUp>
-              <div className="flex flex-col md:flex-row items-end justify-between gap-12">
-                {/* Left: text */}
-                <div className="flex flex-col gap-5 md:w-[480px]">
-                  <p className="text-xs uppercase tracking-[1.2px] text-[#6b7280]">
-                    {category}
-                  </p>
-                  <h1 className="text-7xl md:text-8xl font-light text-[#1a1a1a] leading-[1.05] tracking-tight">
-                    {title}
-                  </h1>
-                  <p className="text-lg text-[#6b7280] leading-relaxed">
-                    {description}
-                  </p>
-                  <div className="flex flex-wrap gap-1">
-                    {(tags || []).map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-sm text-[#6b7280] bg-white border border-[#e5eaeb] px-3 py-[7px] leading-5"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right: cover image card — uses CMS imageUrl when available */}
-                <div className="shrink-0 relative w-96 h-72 overflow-hidden">
-                  {imageUrl ? (
-                    <Image src={imageUrl} alt={title} fill className="object-cover" />
-                  ) : (
-                    <div className="w-full h-full bg-white flex items-center justify-center p-10">
-                      <img src="/tootoot-logo.svg" alt={title} className="w-full h-auto" />
-                    </div>
-                  )}
+              <div className="flex flex-col gap-5">
+                <p className="text-xs font-normal uppercase tracking-[1.2px] leading-4 text-[#6b7280]">
+                  {category}
+                </p>
+                <h1 className="text-6xl sm:text-7xl md:text-8xl font-light text-[#1a1a1a] leading-[1.05] tracking-tight text-balance">
+                  {headline}
+                </h1>
+                <p className="max-w-[480px] text-lg font-normal leading-[29.25px] text-[#6b7280]">
+                  {description}
+                </p>
+                <div className="flex flex-wrap gap-1">
+                  {(tags || []).map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-sm font-normal text-[#6b7280] bg-white border border-[#e5eaeb] px-3 py-[7px] leading-5"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </FadeUp>
