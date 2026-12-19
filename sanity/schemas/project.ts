@@ -12,6 +12,12 @@ export const project = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: "headline",
+      title: "Headline",
+      type: "string",
+      description: "Large statement at the top of the case study. Falls back to the title when empty.",
+    }),
+    defineField({
       name: "slug",
       title: "Slug",
       type: "slug",
@@ -106,7 +112,7 @@ export const project = defineType({
           fields: [
             defineField({ name: "title", title: "Title", type: "string" }),
             defineField({ name: "body", title: "Body", type: "text", rows: 3 }),
-            defineField({ name: "detail", title: "Detail (expanded)", type: "text", rows: 6, description: "Longer text shown in the expanded modal view" }),
+            defineField({ name: "detail", title: "Detail (expanded)", type: "text", rows: 6, description: "Longer text shown under the intro in the Approach section" }),
             defineField({
               name: "images",
               title: "Screenshots",

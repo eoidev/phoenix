@@ -34,6 +34,7 @@ export async function getProjectBySlug(slug: string) {
       `*[_type == "project" && slug.current == $slug][0] {
       _id,
       title,
+      headline,
       "slug": slug.current,
       category,
       description,

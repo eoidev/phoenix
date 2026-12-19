@@ -6,6 +6,7 @@ import Image from "next/image";
 import FadeUp from "../../components/FadeUp";
 import ApproachDeepDive, { type DeepDive } from "../../components/ApproachDeepDive";
 import Footer from "../../components/Footer";
+import SectionNav from "../../components/SectionNav";
 import { getProjectBySlug } from "../../../sanity/queries";
 
 type Params = Promise<{ slug: string }>;
@@ -22,7 +23,7 @@ type ApproachItem = { _key: string; title: string; body: string; detail?: string
 type CardItem = { key: string; body: string };
 
 // Deep-dive content for the first Approach card ("Simplified user flows").
-// Attached to card index 0 below so it opens the rich case-study modal.
+// Attached to item 0 below and rendered inline in the Approach section.
 const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
   goals: [
     "Make an unconfirmed event feel concrete",
@@ -41,7 +42,7 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
   flow: [
     {
       title: "Trending",
-      body: "See where momentum is building — a live ranking of the artists and cities closest to turning demand into a real date.",
+      body: "See where momentum is building — artists and cities closest to a real date.",
       image: "/tootoot/dd-flow-trending-v2.png",
     },
     {
@@ -88,11 +89,11 @@ function extractParagraphs(blocks: Block[] | null | undefined): string[] {
 
 const fallback = {
   title: "Tootoot",
+  headline: "Turning fan demand into live concerts",
   category: "Product Design",
   description:
     "Fan-driven concert demand platform enabling users to drive event bookings in their city.",
   tags: ["Product Design", "UX Research", "Design System", "Mobile"],
-  imageUrl: null as string | null,
   roleParagraphs: [
     "I worked as a Product Designer responsible for shaping both the user experience and visual direction of the Tootoot platform. My scope covered the full design lifecycle — from early concept exploration and UX flows to high-fidelity UI and interaction design.",
     "I collaborated closely with stakeholders to translate the product vision into a cohesive experience, focusing on creating an intuitive interface that supports both fan engagement and event discovery.",
@@ -110,31 +111,31 @@ const fallback = {
       _key: "1",
       title: "Simplified user flows",
       body: "I designed clear pathways for key actions such as discovering events, expressing interest, and tracking demand — reducing friction in a relatively unfamiliar concept.",
-      detail: "Starting from user research findings, I mapped out the core journeys — discovering an artist, expressing demand, and tracking progress toward a confirmed event. Each flow was stress-tested against edge cases: what happens when demand stalls? When an event gets cancelled? I ran two rounds of flow reviews with stakeholders, cutting unnecessary steps and consolidating screens wherever the mental model allowed. The result was a set of tight, predictable flows that required minimal onboarding.",
+      detail: "Starting from user research findings, I mapped out the core journeys — discovering an artist, expressing demand, and tracking progress toward a confirmed event. Each flow was stress-tested against edge cases: what happens when demand stalls? When an event gets cancelled? I ran two rounds of flow reviews with stakeholders, cutting unnecessary steps and consolidating screens wherever the mental model allowed.",
     },
     {
       _key: "2",
       title: "Visual hierarchy & dark UI system",
       body: "I created a modern interface aligned with the music and events domain, using contrast and spacing to guide attention and highlight key actions.",
-      detail: "I chose a dark-first palette anchored in deep blacks and warm accents — deliberate references to the venue and live music world. Typography was set at a generous scale to create energy on the screen, with a strict hierarchy: primary actions always the largest and brightest element in view. Every component was built with a contrast-first mindset, ensuring readability under various ambient lighting conditions — important for a product used in real-world event contexts.",
+      detail: "I chose a dark-first palette anchored in deep blacks and warm accents — deliberate references to the venue and live music world. Typography was set at a generous scale to create energy on the screen, with a strict hierarchy: primary actions always the largest and brightest element in view.",
     },
     {
       _key: "3",
       title: "System thinking",
       body: "Instead of designing isolated screens, I focused on building a coherent system of components and patterns, ensuring consistency across the platform.",
-      detail: "Rather than designing page by page, I built a shared component library from the first sprint — buttons, cards, status indicators, navigation patterns. This meant that as new screens were added, they assembled from proven pieces rather than reinventing solutions. It also dramatically reduced handoff complexity: engineers had a single source of truth for every interactive state, spacing rule, and colour token. The system was documented directly in Figma with annotated variants and usage notes.",
+      detail: "Rather than designing page by page, I built a shared component library from the first sprint — buttons, cards, status indicators, navigation patterns. New screens assembled from proven pieces, and engineers had a single source of truth for every interactive state, spacing rule, and colour token.",
     },
     {
       _key: "4",
       title: "Bridging exploration and action",
       body: "Special attention was given to connecting browsing behavior (exploring artists/events) with meaningful actions (supporting or attending events).",
-      detail: "A key tension in the product was the gap between passive discovery (scrolling artists and cities) and active participation (adding a tootoot, inviting friends). I introduced persistent contextual CTAs that surfaced at natural pause points in the browsing experience, without feeling interruptive. Progress indicators on artist pages showed how close an event was to being confirmed, creating a low-effort but emotionally resonant nudge to take action.",
+      detail: "I introduced persistent contextual CTAs that surfaced at natural pause points in the browsing experience, without feeling interruptive. Progress indicators on artist pages showed how close an event was to being confirmed — a low-effort but emotionally resonant nudge to take action.",
     },
     {
       _key: "5",
       title: "Design for uncertainty",
       body: "I explored ways to communicate event status, demand levels, and progress clearly — helping users understand where they are in the journey.",
-      detail: "The biggest design challenge was helping users understand and trust a product where the main promise — a confirmed event — might never materialise. I developed a clear status system with four states (Gathering demand, Almost there, Confirmed, and Closed) each with distinct visual language and microcopy. Tone of voice played a critical role: language was kept optimistic and community-framed rather than transactional, reducing the perceived risk of participating in an unconfirmed event.",
+      detail: "I developed a clear status system with four states — Gathering demand, Almost there, Confirmed, and Closed — each with distinct visual language and microcopy. Language stayed optimistic and community-framed rather than transactional, reducing the perceived risk of joining an unconfirmed event.",
     },
   ] as ApproachItem[],
   impactIntro:
@@ -167,6 +168,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   const sd = sanityData as {
     title?: string;
+    headline?: string | null;
     category?: string;
     description?: string;
     tags?: string[];
@@ -185,10 +187,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   // Derive display data
   const title = sd?.title ?? fallback.title;
+  // Hero headline; falls back to the project title when no headline is set in Sanity.
+  const headline = sd ? sd.headline || title : fallback.headline;
   const category = sd?.category ?? fallback.category;
   const description = sd?.description ?? fallback.description;
   const tags: string[] = sd?.tags ?? fallback.tags;
-  const imageUrl = sd?.imageUrl ?? fallback.imageUrl;
   const keyVisualUrl = sd?.keyVisualUrl ?? null;
   const platformConceptText = sd?.platformConceptText ?? null;
   const screens = [
@@ -246,39 +249,25 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <section className="pt-32 md:pt-52 pb-20">
           <div className="max-w-6xl mx-auto px-6">
             <FadeUp>
-              <div className="flex flex-col md:flex-row items-end justify-between gap-12">
-                {/* Left: text */}
-                <div className="flex flex-col gap-5 md:w-[480px]">
-                  <p className="text-xs uppercase tracking-[1.2px] text-[#6b7280]">
-                    {category}
-                  </p>
-                  <h1 className="text-7xl md:text-8xl font-light text-[#1a1a1a] leading-[1.05] tracking-tight">
-                    {title}
-                  </h1>
-                  <p className="text-lg text-[#6b7280] leading-relaxed">
-                    {description}
-                  </p>
-                  <div className="flex flex-wrap gap-1">
-                    {(tags || []).map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-sm text-[#6b7280] bg-white border border-[#e5eaeb] px-3 py-[7px] leading-5"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right: cover image card — uses CMS imageUrl when available */}
-                <div className="shrink-0 relative w-96 h-72 overflow-hidden">
-                  {imageUrl ? (
-                    <Image src={imageUrl} alt={title} fill className="object-cover" />
-                  ) : (
-                    <div className="w-full h-full bg-white flex items-center justify-center p-10">
-                      <img src="/tootoot-logo.svg" alt={title} className="w-full h-auto" />
-                    </div>
-                  )}
+              <div className="flex flex-col gap-5">
+                <p className="text-xs font-normal uppercase tracking-[1.2px] leading-4 text-[#6b7280]">
+                  {category}
+                </p>
+                <h1 className="text-6xl sm:text-7xl md:text-8xl font-light text-[#1a1a1a] leading-[1.05] tracking-tight text-balance">
+                  {headline}
+                </h1>
+                <p className="max-w-[480px] text-lg font-normal leading-[29.25px] text-[#6b7280]">
+                  {description}
+                </p>
+                <div className="flex flex-wrap gap-1">
+                  {(tags || []).map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-sm font-normal text-[#6b7280] bg-white border border-[#e5eaeb] px-3 py-[7px] leading-5"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </FadeUp>
@@ -286,22 +275,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </section>
 
         {/* ── Section anchor nav ── */}
-        <div className="sticky top-[72px] z-40 border-y border-[#e5eaeb] bg-[#f5f5f7]/95 backdrop-blur-md">
-          <div className="max-w-6xl mx-auto px-6">
-            <ul className="flex gap-8 overflow-x-auto py-4 scrollbar-none">
-              {sectionAnchors.map((s) => (
-                <li key={s.id} className="shrink-0">
-                  <a
-                    href={`#${s.id}`}
-                    className="text-xs uppercase tracking-widest text-[#6b7280] hover:text-[#1a1a1a] transition-colors"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <SectionNav sections={sectionAnchors} />
 
         {/* ── My Role ── */}
         <section id="role" className="max-w-6xl mx-auto px-6 py-24">
@@ -415,7 +389,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <section id="approach" className="border-t border-[#e5eaeb] py-24">
           <div className="max-w-6xl mx-auto px-6">
             <FadeUp>
-              <div className="mb-12">
+              <div className="mb-14">
                 <p className="text-xs uppercase tracking-widest text-[#6b7280] mb-4">
                   How I worked
                 </p>
