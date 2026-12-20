@@ -376,10 +376,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 </p>
               )}
               {/* 3 phone screenshots */}
-              <div className="flex flex-col sm:flex-row gap-6 lg:gap-16 mt-2">
+              <div className="flex flex-col lg:flex-row gap-6 lg:gap-32 mt-2">
                 {screens.map((screen) => (
-                  <div key={screen.src} className="relative w-[198px] h-[430px] shrink-0">
-                    <Image src={screen.src} alt={screen.alt} fill sizes="198px" className="object-contain" />
+                  <div key={screen.src} className="relative w-[241px] h-[543px] shrink-0">
+                    <Image src={screen.src} alt={screen.alt} fill sizes="241px" className="object-contain" />
                   </div>
                 ))}
               </div>
