@@ -194,10 +194,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const tags: string[] = sd?.tags ?? fallback.tags;
   const keyVisualUrl = sd?.keyVisualUrl ?? null;
   const platformConceptText = sd?.platformConceptText ?? null;
+  // Platform concept phones, exported from the Figma "Visual Showcase" frame.
+  // These are static files and take precedence over the screen1-3 images in Sanity.
   const screens = [
-    { src: sd?.screen1Url ?? "/tootoot-screen-1.jpg", alt: "Tootoot screen 1" },
-    { src: sd?.screen2Url ?? "/tootoot-screen-2.jpg", alt: "Tootoot screen 2" },
-    { src: sd?.screen3Url ?? "/tootoot-screen-3.jpg", alt: "Tootoot screen 3" },
+    { src: "/tootoot/platform-screen-1.png", alt: "Tootoot onboarding: Tell them where to play" },
+    { src: "/tootoot/platform-screen-2.png", alt: "Tootoot onboarding: Demand becomes a date" },
+    { src: "/tootoot/platform-screen-3.png", alt: "Tootoot onboarding: The first global map of music fans" },
   ];
 
   const roleParagraphs = sd?.role
@@ -274,6 +276,60 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
         </section>
 
+        {/* ── Visual showcase ── */}
+        <section className="relative py-28 overflow-hidden">
+          {/* Background: concert image or dark fallback */}
+          {keyVisualUrl ? (
+            <div className="absolute inset-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={keyVisualUrl} alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
+            </div>
+          ) : (
+            <div className="absolute inset-0 bg-[#1a1a1a]" />
+          )}
+
+          <FadeUp>
+            <div className="relative flex flex-col items-center text-center gap-6 px-6">
+              <p className="text-xs uppercase tracking-[1.2px] text-white/60">
+                Platform concept
+              </p>
+              <h3 className="text-4xl font-light text-white leading-[1.375]">
+                Where fans drive the show.
+              </h3>
+              {/* Stats bar */}
+              <div className="w-full max-w-4xl border-t border-white/10 mt-4 pt-8">
+                <div className="grid grid-cols-3 gap-8">
+                  <div>
+                    <p className="text-3xl md:text-4xl font-light text-white">+30%</p>
+                    <p className="text-sm text-white/60 mt-1">increased artist income</p>
+                  </div>
+                  <div>
+                    <p className="text-3xl md:text-4xl font-light text-white">70%</p>
+                    <p className="text-sm text-white/60 mt-1">vote-to-ticket</p>
+                  </div>
+                  <div>
+                    <p className="text-3xl md:text-4xl font-light text-white">90%</p>
+                    <p className="text-sm text-white/60 mt-1">revenue from live</p>
+                  </div>
+                </div>
+              </div>
+              {platformConceptText && (
+                <p className="text-lg text-white leading-relaxed max-w-2xl mt-4">
+                  {platformConceptText}
+                </p>
+              )}
+              {/* 3 phone screenshots */}
+              <div className="flex flex-col lg:flex-row gap-6 lg:gap-32 mt-2">
+                {screens.map((screen) => (
+                  <div key={screen.src} className="relative w-[241px] h-[543px] shrink-0">
+                    <Image src={screen.src} alt={screen.alt} fill sizes="241px" className="object-contain" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </FadeUp>
+        </section>
+
         {/* ── Section anchor nav ── */}
         <SectionNav sections={sectionAnchors} />
 
@@ -329,60 +385,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
               ))}
             </div>
           </div>
-        </section>
-
-        {/* ── Visual showcase ── */}
-        <section className="relative py-28 overflow-hidden">
-          {/* Background: concert image or dark fallback */}
-          {keyVisualUrl ? (
-            <div className="absolute inset-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={keyVisualUrl} alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
-            </div>
-          ) : (
-            <div className="absolute inset-0 bg-[#1a1a1a]" />
-          )}
-
-          <FadeUp>
-            <div className="relative flex flex-col items-center text-center gap-6 px-6">
-              <p className="text-xs uppercase tracking-[1.2px] text-white/60">
-                Platform concept
-              </p>
-              <h3 className="text-4xl font-light text-white leading-[1.375]">
-                Where fans drive the show.
-              </h3>
-              {/* Stats bar */}
-              <div className="w-full max-w-4xl border-t border-white/10 mt-4 pt-8">
-                <div className="grid grid-cols-3 gap-8">
-                  <div>
-                    <p className="text-3xl md:text-4xl font-light text-white">+30%</p>
-                    <p className="text-sm text-white/60 mt-1">increased artist income</p>
-                  </div>
-                  <div>
-                    <p className="text-3xl md:text-4xl font-light text-white">70%</p>
-                    <p className="text-sm text-white/60 mt-1">vote-to-ticket</p>
-                  </div>
-                  <div>
-                    <p className="text-3xl md:text-4xl font-light text-white">90%</p>
-                    <p className="text-sm text-white/60 mt-1">revenue from live</p>
-                  </div>
-                </div>
-              </div>
-              {platformConceptText && (
-                <p className="text-lg text-white leading-relaxed max-w-2xl mt-4">
-                  {platformConceptText}
-                </p>
-              )}
-              {/* 3 phone screenshots */}
-              <div className="flex flex-col sm:flex-row gap-6 mt-2">
-                {screens.map((screen) => (
-                  <div key={screen.src} className="relative w-[241px] h-[430px] overflow-hidden shrink-0">
-                    <Image src={screen.src} alt={screen.alt} fill className="object-cover" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </FadeUp>
         </section>
 
         {/* ── Approach ── */}
