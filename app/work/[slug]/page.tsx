@@ -194,10 +194,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const tags: string[] = sd?.tags ?? fallback.tags;
   const keyVisualUrl = sd?.keyVisualUrl ?? null;
   const platformConceptText = sd?.platformConceptText ?? null;
+  // Platform concept phones, exported from the Figma "Visual Showcase" frame.
+  // These are static files and take precedence over the screen1-3 images in Sanity.
   const screens = [
-    { src: sd?.screen1Url ?? "/tootoot-screen-1.jpg", alt: "Tootoot screen 1" },
-    { src: sd?.screen2Url ?? "/tootoot-screen-2.jpg", alt: "Tootoot screen 2" },
-    { src: sd?.screen3Url ?? "/tootoot-screen-3.jpg", alt: "Tootoot screen 3" },
+    { src: "/tootoot/platform-screen-1.png", alt: "Tootoot onboarding: Tell them where to play" },
+    { src: "/tootoot/platform-screen-2.png", alt: "Tootoot onboarding: Demand becomes a date" },
+    { src: "/tootoot/platform-screen-3.png", alt: "Tootoot onboarding: The first global map of music fans" },
   ];
 
   const roleParagraphs = sd?.role
@@ -374,10 +376,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 </p>
               )}
               {/* 3 phone screenshots */}
-              <div className="flex flex-col sm:flex-row gap-6 mt-2">
+              <div className="flex flex-col sm:flex-row gap-6 lg:gap-16 mt-2">
                 {screens.map((screen) => (
-                  <div key={screen.src} className="relative w-[241px] h-[430px] overflow-hidden shrink-0">
-                    <Image src={screen.src} alt={screen.alt} fill className="object-cover" />
+                  <div key={screen.src} className="relative w-[198px] h-[430px] shrink-0">
+                    <Image src={screen.src} alt={screen.alt} fill sizes="198px" className="object-contain" />
                   </div>
                 ))}
               </div>
