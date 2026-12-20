@@ -229,17 +229,19 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
                 <a
                   href={`#${itemId(i)}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`flex gap-4 px-3 py-2.5 rounded-lg transition-colors ${
-                    isActive ? "items-center text-[#1a1a1a]" : "items-start text-[#6b7280] hover:text-[#1a1a1a]"
+                  className={`flex gap-4 items-start px-3 py-2.5 rounded-lg transition-colors ${
+                    isActive ? "text-[#1a1a1a]" : "text-[#6b7280] hover:text-[#1a1a1a]"
                   }`}
                 >
-                  {isActive ? (
-                    <span className="shrink-0 flex items-center justify-center size-6 rounded-full bg-[#fafaf9] font-mono text-xs leading-4 tracking-[1.2px]">
-                      {pad(i + 1)}
-                    </span>
-                  ) : (
-                    <span className="shrink-0 font-mono text-xs leading-4 tracking-[1.2px] pt-0.5">{pad(i + 1)}</span>
-                  )}
+                  {/* Same 24px slot for every number, so the title never shifts when the active item changes;
+                      -my-0.5 keeps the slot from adding row height. */}
+                  <span
+                    className={`shrink-0 flex items-center justify-center size-6 -my-0.5 rounded-full font-mono text-xs leading-4 tracking-[1.2px] transition-colors ${
+                      isActive ? "bg-[#fafaf9]" : "bg-transparent"
+                    }`}
+                  >
+                    {pad(i + 1)}
+                  </span>
                   <span className="text-sm font-normal leading-5">{item.title}</span>
                 </a>
               </li>
