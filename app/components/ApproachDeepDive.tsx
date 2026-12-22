@@ -134,7 +134,7 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
             <div className="flex items-center justify-center size-10">
               {HIGHLIGHT_ICONS[i % HIGHLIGHT_ICONS.length]}
             </div>
-            <p className="pr-4 text-base font-normal leading-[26px] text-[#6b7280]">{h}</p>
+            <p className="pr-4 text-base font-medium leading-[26px] text-[#6b7280]">{h}</p>
           </div>
         ))}
       </div>
@@ -152,7 +152,7 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
             />
             <div className="flex flex-col gap-3 pl-2.5 pr-4">
               <p className="text-lg font-medium leading-7 text-[#1a1a1a]">{f.title}</p>
-              <p className="text-sm font-normal leading-[22.75px] text-[#6b7280]">{f.body}</p>
+              <p className="text-sm font-medium leading-[22.75px] text-[#6b7280]">{f.body}</p>
             </div>
           </div>
         ))}
