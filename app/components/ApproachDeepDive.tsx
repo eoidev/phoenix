@@ -93,7 +93,7 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
           {dd.goals.map((g) => (
             <li key={g} className="flex gap-2 items-center">
               <BulletIcon />
-              <span className="text-base font-normal leading-[26px] text-[#50617a]">{g}</span>
+              <span className="text-base font-medium leading-[26px] text-[#50617a]">{g}</span>
             </li>
           ))}
         </ul>
