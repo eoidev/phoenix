@@ -220,7 +220,7 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
             style={{ width: `${progress}%` }}
           />
         </div>
-        <p className="text-xs font-normal uppercase tracking-[1.2px] leading-4 text-[#6b7280]">In this section</p>
+        <p className="text-xs font-medium uppercase tracking-[1.2px] leading-4 text-[#6b7280]">In this section</p>
         <ul className="flex flex-col gap-0.5">
           {items.map((item, i) => {
             const isActive = i === active;
@@ -242,7 +242,7 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
                   >
                     {pad(i + 1)}
                   </span>
-                  <span className="text-sm font-normal leading-5">{item.title}</span>
+                  <span className="text-sm font-medium leading-5">{item.title}</span>
                 </a>
               </li>
             );
