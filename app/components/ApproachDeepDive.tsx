@@ -267,9 +267,9 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
               {pad(i + 1)} / {pad(items.length)}
             </p>
             <h3 className="text-3xl font-light leading-9 text-[#1a1a1a]">{item.title}</h3>
-            <p className="text-lg font-normal leading-[29.25px] text-[#1a1a1a]">{item.body}</p>
+            <p className="text-lg font-medium leading-[29.25px] text-[#1a1a1a]">{item.body}</p>
             {item.detail && (
-              <p className="text-base font-normal leading-[26px] text-[#6b7280]">{item.detail}</p>
+              <p className="text-base font-medium leading-[26px] text-[#6b7280]">{item.detail}</p>
             )}
             {item.deepDive && <DeepDiveContent item={item} />}
           </article>
