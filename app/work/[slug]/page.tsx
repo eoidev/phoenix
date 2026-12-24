@@ -43,17 +43,21 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
     {
       title: "Trending",
       body: "See where momentum is building — artists and cities closest to a real date.",
-      image: "/tootoot/dd-flow-trending-v2.png",
+      image: "/tootoot/dd-flow-trending-v3.png",
+      imageHeight: 2864,
+      scrolled: 40,
     },
     {
       title: "Artist page",
       body: "Make invisible demand visible. A live map shows where fans want the artist, while clear messaging explains that no show is booked and nothing is charged yet.",
-      image: "/tootoot/dd-flow-artist-v2.png",
+      image: "/tootoot/dd-flow-artist-v3.png",
+      imageHeight: 1748,
     },
     {
       title: "Add your tootoot",
       body: "Ask for a concert in under a minute. Fans pick the city, timing, number of tickets and a fair price, and see how their tootoot moves the city toward its target.",
-      image: "/tootoot/dd-flow-addtootoot-v2.png",
+      image: "/tootoot/dd-flow-addtootoot-v3.png",
+      imageHeight: 1748,
     },
   ],
   quote: {

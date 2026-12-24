@@ -9,6 +9,9 @@ export type DeepDiveFlow = {
   title: string;
   body: string;
   image: string;
+  imageHeight: number;
+  /** How far the screenshot is scrolled up inside the phone frame, in % of its height. */
+  scrolled?: number;
 };
 
 export type DeepDive = {
@@ -147,13 +150,17 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-10 py-6">
         {dd.flow.map((f) => (
           <div key={f.title} className="flex flex-col gap-4">
-            <Image
-              src={f.image}
-              alt={`${f.title} screen`}
-              width={532}
-              height={1086}
-              className="block w-full max-w-[320px] sm:max-w-none mx-auto h-auto"
-            />
+            <div className="w-full max-w-[320px] sm:max-w-none mx-auto aspect-[252/535] overflow-hidden rounded-[28px] border border-[#d9d9d9] bg-[#fafaf9]">
+              <Image
+                src={f.image}
+                alt={`${f.title} screen`}
+                width={804}
+                height={f.imageHeight}
+                sizes="320px"
+                className="block w-full h-auto"
+                style={f.scrolled ? { transform: `translateY(-${f.scrolled}%)` } : undefined}
+              />
+            </div>
             <div className="flex flex-col gap-3 pl-2.5 pr-4">
               <p className="text-lg font-medium leading-7 text-[#1a1a1a]">{f.title}</p>
               <p className="text-sm font-medium leading-[22.75px] text-[#6b7280]">{f.body}</p>
