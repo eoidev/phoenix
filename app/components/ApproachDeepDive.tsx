@@ -104,7 +104,7 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
 
       {/* Bento: core flow phone + stat + gathering card */}
       <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-[290px_290px] gap-4">
-        <div className="bg-[#fafaf9] md:row-span-2 flex items-center justify-center py-8 md:py-0">
+        <div className="bg-white md:row-span-2 flex items-center justify-center py-8 md:py-0">
           {/* The screenshot is taller than the phone; the frame crops it below the tab bar. */}
           <div className="w-[252px] h-[535px] overflow-hidden rounded-[28px] border border-[#d9d9d9] bg-[#fafaf9]">
             <Image
@@ -117,13 +117,13 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
             />
           </div>
         </div>
-        <div className="bg-[#fafaf9] rounded-md flex flex-col items-center justify-center gap-3 py-10 px-6 text-center">
+        <div className="bg-white rounded-md flex flex-col items-center justify-center gap-3 py-10 px-6 text-center">
           <span className="px-2 text-[64px] md:text-[96px] font-extralight tracking-[-2.4px] leading-[1.05] text-[#1a1a1a]">
             {dd.stat.value}
           </span>
           <span className="text-base font-normal leading-[26px] text-[#1a2c44]">{dd.stat.label}</span>
         </div>
-        <div className="bg-[#fafaf9] rounded-md flex items-center justify-center p-6">
+        <div className="bg-white rounded-md flex items-center justify-center p-6">
           <Image
             src={dd.statImage}
             alt={`${item.title} — gathering progress`}
