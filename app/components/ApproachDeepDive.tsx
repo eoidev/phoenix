@@ -102,13 +102,17 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
       {/* Bento: core flow phone + stat + gathering card */}
       <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-[290px_290px] gap-4">
         <div className="bg-[#fafaf9] md:row-span-2 flex items-center justify-center py-8 md:py-0">
-          <Image
-            src={dd.heroImage}
-            alt={`${item.title} — core flow`}
-            width={532}
-            height={1086}
-            className="block w-[266px] max-w-full h-auto"
-          />
+          {/* The screenshot is taller than the phone; the frame crops it below the tab bar. */}
+          <div className="w-[252px] h-[535px] overflow-hidden rounded-[28px] border border-[#d9d9d9] bg-[#fafaf9]">
+            <Image
+              src={dd.heroImage}
+              alt={`${item.title} — core flow`}
+              width={804}
+              height={2864}
+              sizes="250px"
+              className="block w-full h-auto"
+            />
+          </div>
         </div>
         <div className="bg-[#fafaf9] rounded-md flex flex-col items-center justify-center gap-3 py-10 px-6 text-center">
           <span className="px-2 text-[64px] md:text-[96px] font-extralight tracking-[-2.4px] leading-[1.05] text-[#1a1a1a]">

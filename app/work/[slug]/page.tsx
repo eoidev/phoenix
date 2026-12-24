@@ -31,7 +31,7 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
     "Show progress toward a real date at a glance",
     "Keep fans informed when demand stalls or an event is cancelled",
   ],
-  heroImage: "/tootoot/dd-hero-phone-v2.png",
+  heroImage: "/tootoot/dd-hero-trending-light.png",
   stat: { value: "70%", label: "vote-to-ticket rate" },
   statImage: "/tootoot/dd-stat-foofighters.png",
   highlights: [
