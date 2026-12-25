@@ -208,7 +208,7 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
         className="hidden lg:flex flex-col gap-4 sticky"
         style={{ top: STICKY_OFFSET }}
       >
-        <div className="relative h-0.5 w-full bg-[#e5eaeb] overflow-hidden">
+        <div className="relative h-0.5 w-[240px] bg-[#e5eaeb] overflow-hidden">
           <div
             className="absolute inset-y-0 left-0 bg-[#1a1a1a] transition-[width] duration-300 ease-out"
             style={{ width: `${progress}%` }}
