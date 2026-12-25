@@ -229,7 +229,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   const approachItems: ApproachItem[] = (sd?.approach ?? fallback.approach).map(
     (item, i) => {
-      if (i === 0) return { ...item, deepDive: SIMPLIFIED_FLOWS_DEEP_DIVE };
+      // The title is set here because the one in Sanity ends in a stray "1".
+      if (i === 0)
+        return { ...item, title: "Simplified user flows", deepDive: SIMPLIFIED_FLOWS_DEEP_DIVE };
       if (i === 1) return { ...item, ...DESIGN_SYSTEM_ITEM };
       return item;
     }
