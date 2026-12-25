@@ -19,7 +19,7 @@ type Block = {
   children?: { _key: string; text: string; marks?: string[] }[];
 };
 
-type ApproachItem = { _key: string; title: string; body: string; detail?: string; imageUrl?: string; images?: string[]; deepDive?: DeepDive };
+type ApproachItem = { _key: string; title: string; body: string; detail?: string; imageUrl?: string; images?: string[]; deepDive?: DeepDive; designSystem?: boolean };
 type CardItem = { key: string; body: string };
 
 // Deep-dive content for the first Approach card ("Simplified user flows").
@@ -65,6 +65,16 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
     author: "Michal Švihra",
     role: "co-founder of Tootoot",
   },
+};
+
+// Copy for the second Approach item. Replaces the title and text from Sanity;
+// the rest of the section is in DesignSystemContent.
+const DESIGN_SYSTEM_ITEM = {
+  title: "Design system",
+  body: "I turned the Tootoot screens into one shared system of colors, type and components, so every part of the app talks about demand in the same way.",
+  detail:
+    "The starting point was the screens themselves. I pulled out the patterns they repeated and rebuilt them as 24 components, 18 text styles and 42 color roles. Every component carries a short note on when to use it. The result is a single reference for how a vote, a progress bar or a confirmed date should look, in light and dark.",
+  designSystem: true,
 };
 
 // ─── Block helpers ─────────────────────────────────────────────────────────────
@@ -218,7 +228,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
     : fallback.opportunitiesCards;
 
   const approachItems: ApproachItem[] = (sd?.approach ?? fallback.approach).map(
-    (item, i) => (i === 0 ? { ...item, deepDive: SIMPLIFIED_FLOWS_DEEP_DIVE } : item)
+    (item, i) => {
+      if (i === 0) return { ...item, deepDive: SIMPLIFIED_FLOWS_DEEP_DIVE };
+      if (i === 1) return { ...item, ...DESIGN_SYSTEM_ITEM };
+      return item;
+    }
   );
 
   const impactIntro = sd?.impact

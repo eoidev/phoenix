@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import DesignSystemContent from "./DesignSystemContent";
+import Goals from "./Goals";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -32,18 +34,10 @@ export type ApproachItem = {
   imageUrl?: string;
   images?: string[];
   deepDive?: DeepDive;
+  designSystem?: boolean;
 };
 
 // ─── Icons ───────────────────────────────────────────────────────────────────
-
-function BulletIcon() {
-  return (
-    <svg className="shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5" stroke="#1a1a1a" />
-      <circle cx="8" cy="8" r="0.89" stroke="#1a1a1a" />
-    </svg>
-  );
-}
 
 // Line icons for the highlight row (from Figma)
 const ROUTE_PATH =
@@ -89,18 +83,7 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
 
   return (
     <>
-      {/* Goals */}
-      <div className="bg-white p-7 flex flex-col gap-3">
-        <p className="text-xs font-normal uppercase tracking-[1.2px] leading-4 text-[#6b7280]">Goals</p>
-        <ul className="flex flex-col gap-2">
-          {dd.goals.map((g) => (
-            <li key={g} className="flex gap-2 items-center">
-              <BulletIcon />
-              <span className="text-base font-medium leading-[26px] text-[#50617a]">{g}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Goals goals={dd.goals} />
 
       {/* Bento: core flow phone + stat + gathering card */}
       <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-[290px_290px] gap-4">
@@ -283,6 +266,7 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
               <p className="text-base font-medium leading-[26px] text-[#6b7280]">{item.detail}</p>
             )}
             {item.deepDive && <DeepDiveContent item={item} />}
+            {item.designSystem && <DesignSystemContent />}
           </article>
         ))}
       </div>
