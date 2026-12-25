@@ -223,7 +223,7 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
                 <a
                   href={`#${itemId(i)}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`flex gap-4 items-start px-3 py-2.5 rounded-lg transition-colors ${
+                  className={`flex gap-3 items-start pr-3 py-2.5 rounded-lg transition-colors ${
                     isActive ? "text-[#1a1a1a]" : "text-[#6b7280] hover:text-[#1a1a1a]"
                   }`}
                 >
