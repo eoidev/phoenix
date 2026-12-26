@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import DesignSystemContent from "./DesignSystemContent";
+import Goals from "./Goals";
+import SystemThinkingContent from "./SystemThinkingContent";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -9,6 +12,9 @@ export type DeepDiveFlow = {
   title: string;
   body: string;
   image: string;
+  imageHeight: number;
+  /** How far the screenshot is scrolled up inside the phone frame, in % of its height. */
+  scrolled?: number;
 };
 
 export type DeepDive = {
@@ -29,18 +35,11 @@ export type ApproachItem = {
   imageUrl?: string;
   images?: string[];
   deepDive?: DeepDive;
+  designSystem?: boolean;
+  systemThinking?: boolean;
 };
 
 // ─── Icons ───────────────────────────────────────────────────────────────────
-
-function BulletIcon() {
-  return (
-    <svg className="shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5" stroke="#1a1a1a" />
-      <circle cx="8" cy="8" r="0.89" stroke="#1a1a1a" />
-    </svg>
-  );
-}
 
 // Line icons for the highlight row (from Figma)
 const ROUTE_PATH =
@@ -86,37 +85,30 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
 
   return (
     <>
-      {/* Goals */}
-      <div className="bg-white p-7 flex flex-col gap-3">
-        <p className="text-xs font-normal uppercase tracking-[1.2px] leading-4 text-[#6b7280]">Goals</p>
-        <ul className="flex flex-col gap-2">
-          {dd.goals.map((g) => (
-            <li key={g} className="flex gap-2 items-center">
-              <BulletIcon />
-              <span className="text-base font-normal leading-[26px] text-[#50617a]">{g}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Goals goals={dd.goals} />
 
       {/* Bento: core flow phone + stat + gathering card */}
       <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-[290px_290px] gap-4">
-        <div className="bg-[#fafaf9] md:row-span-2 flex items-center justify-center py-8 md:py-0">
-          <Image
-            src={dd.heroImage}
-            alt={`${item.title} — core flow`}
-            width={532}
-            height={1086}
-            className="block w-[266px] max-w-full h-auto"
-          />
+        <div className="bg-white md:row-span-2 flex items-center justify-center py-8 md:py-0">
+          {/* The screenshot is taller than the phone; the frame crops it below the tab bar. */}
+          <div className="w-[252px] h-[535px] overflow-hidden rounded-[28px] border border-[#d9d9d9] bg-[#fafaf9]">
+            <Image
+              src={dd.heroImage}
+              alt={`${item.title} — core flow`}
+              width={804}
+              height={2864}
+              sizes="250px"
+              className="block w-full h-auto"
+            />
+          </div>
         </div>
-        <div className="bg-[#fafaf9] rounded-md flex flex-col items-center justify-center gap-3 py-10 px-6 text-center">
+        <div className="bg-white rounded-md flex flex-col items-center justify-center gap-3 py-10 px-6 text-center">
           <span className="px-2 text-[64px] md:text-[96px] font-extralight tracking-[-2.4px] leading-[1.05] text-[#1a1a1a]">
             {dd.stat.value}
           </span>
           <span className="text-base font-normal leading-[26px] text-[#1a2c44]">{dd.stat.label}</span>
         </div>
-        <div className="bg-[#fafaf9] rounded-md flex items-center justify-center p-6">
+        <div className="bg-white rounded-md flex items-center justify-center p-6">
           <Image
             src={dd.statImage}
             alt={`${item.title} — gathering progress`}
@@ -134,7 +126,7 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
             <div className="flex items-center justify-center size-10">
               {HIGHLIGHT_ICONS[i % HIGHLIGHT_ICONS.length]}
             </div>
-            <p className="pr-4 text-base font-normal leading-[26px] text-[#6b7280]">{h}</p>
+            <p className="pr-4 text-base font-medium leading-[26px] text-[#6b7280]">{h}</p>
           </div>
         ))}
       </div>
@@ -143,16 +135,20 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-10 py-6">
         {dd.flow.map((f) => (
           <div key={f.title} className="flex flex-col gap-4">
-            <Image
-              src={f.image}
-              alt={`${f.title} screen`}
-              width={532}
-              height={1086}
-              className="block w-full max-w-[320px] sm:max-w-none mx-auto h-auto"
-            />
+            <div className="w-full max-w-[320px] sm:max-w-none mx-auto aspect-[252/535] overflow-hidden rounded-[28px] border border-[#d9d9d9] bg-[#fafaf9]">
+              <Image
+                src={f.image}
+                alt={`${f.title} screen`}
+                width={804}
+                height={f.imageHeight}
+                sizes="320px"
+                className="block w-full h-auto"
+                style={f.scrolled ? { transform: `translateY(-${f.scrolled}%)` } : undefined}
+              />
+            </div>
             <div className="flex flex-col gap-3 pl-2.5 pr-4">
               <p className="text-lg font-medium leading-7 text-[#1a1a1a]">{f.title}</p>
-              <p className="text-sm font-normal leading-[22.75px] text-[#6b7280]">{f.body}</p>
+              <p className="text-sm font-medium leading-[22.75px] text-[#6b7280]">{f.body}</p>
             </div>
           </div>
         ))}
@@ -214,13 +210,13 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
         className="hidden lg:flex flex-col gap-4 sticky"
         style={{ top: STICKY_OFFSET }}
       >
-        <div className="relative h-0.5 w-full bg-[#e5eaeb] overflow-hidden">
+        <div className="relative h-0.5 w-[240px] bg-[#e5eaeb] overflow-hidden">
           <div
             className="absolute inset-y-0 left-0 bg-[#1a1a1a] transition-[width] duration-300 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
-        <p className="text-xs font-normal uppercase tracking-[1.2px] leading-4 text-[#6b7280]">In this section</p>
+        <p className="text-xs font-medium uppercase tracking-[1.2px] leading-4 text-[#6b7280]">In this section</p>
         <ul className="flex flex-col gap-0.5">
           {items.map((item, i) => {
             const isActive = i === active;
@@ -229,7 +225,7 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
                 <a
                   href={`#${itemId(i)}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`flex gap-4 items-start px-3 py-2.5 rounded-lg transition-colors ${
+                  className={`flex gap-3 items-start pr-3 py-2.5 rounded-lg transition-colors ${
                     isActive ? "text-[#1a1a1a]" : "text-[#6b7280] hover:text-[#1a1a1a]"
                   }`}
                 >
@@ -242,7 +238,7 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
                   >
                     {pad(i + 1)}
                   </span>
-                  <span className="text-sm font-normal leading-5">{item.title}</span>
+                  <span className="text-sm font-medium leading-5">{item.title}</span>
                 </a>
               </li>
             );
@@ -267,11 +263,13 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
               {pad(i + 1)} / {pad(items.length)}
             </p>
             <h3 className="text-3xl font-light leading-9 text-[#1a1a1a]">{item.title}</h3>
-            <p className="text-lg font-normal leading-[29.25px] text-[#1a1a1a]">{item.body}</p>
+            <p className="text-lg font-medium leading-[29.25px] text-[#1a1a1a]">{item.body}</p>
             {item.detail && (
-              <p className="text-base font-normal leading-[26px] text-[#6b7280]">{item.detail}</p>
+              <p className="text-base font-medium leading-[26px] text-[#6b7280]">{item.detail}</p>
             )}
             {item.deepDive && <DeepDiveContent item={item} />}
+            {item.designSystem && <DesignSystemContent />}
+            {item.systemThinking && <SystemThinkingContent />}
           </article>
         ))}
       </div>

@@ -19,7 +19,7 @@ type Block = {
   children?: { _key: string; text: string; marks?: string[] }[];
 };
 
-type ApproachItem = { _key: string; title: string; body: string; detail?: string; imageUrl?: string; images?: string[]; deepDive?: DeepDive };
+type ApproachItem = { _key: string; title: string; body: string; detail?: string; imageUrl?: string; images?: string[]; deepDive?: DeepDive; designSystem?: boolean };
 type CardItem = { key: string; body: string };
 
 // Deep-dive content for the first Approach card ("Simplified user flows").
@@ -31,7 +31,7 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
     "Show progress toward a real date at a glance",
     "Keep fans informed when demand stalls or an event is cancelled",
   ],
-  heroImage: "/tootoot/dd-hero-phone-v2.png",
+  heroImage: "/tootoot/dd-hero-trending-light.png",
   stat: { value: "70%", label: "vote-to-ticket rate" },
   statImage: "/tootoot/dd-stat-foofighters.png",
   highlights: [
@@ -43,17 +43,21 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
     {
       title: "Trending",
       body: "See where momentum is building — artists and cities closest to a real date.",
-      image: "/tootoot/dd-flow-trending-v2.png",
+      image: "/tootoot/dd-flow-trending-v3.png",
+      imageHeight: 2864,
+      scrolled: 40,
     },
     {
       title: "Artist page",
       body: "Make invisible demand visible. A live map shows where fans want the artist, while clear messaging explains that no show is booked and nothing is charged yet.",
-      image: "/tootoot/dd-flow-artist-v2.png",
+      image: "/tootoot/dd-flow-artist-v3.png",
+      imageHeight: 1748,
     },
     {
       title: "Add your tootoot",
       body: "Ask for a concert in under a minute. Fans pick the city, timing, number of tickets and a fair price, and see how their tootoot moves the city toward its target.",
-      image: "/tootoot/dd-flow-addtootoot-v2.png",
+      image: "/tootoot/dd-flow-addtootoot-v3.png",
+      imageHeight: 1748,
     },
   ],
   quote: {
@@ -61,6 +65,25 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
     author: "Michal Švihra",
     role: "co-founder of Tootoot",
   },
+};
+
+// Copy for the second Approach item. Replaces the title and text from Sanity;
+// the rest of the section is in DesignSystemContent.
+const DESIGN_SYSTEM_ITEM = {
+  title: "Design system",
+  body: "I turned the Tootoot screens into one shared system of colors, type and components, so every part of the app talks about demand in the same way.",
+  detail:
+    "The starting point was the screens themselves. I pulled out the patterns they repeated and rebuilt them as 24 components, 18 text styles and 42 color roles. Every component carries a short note on when to use it. The result is a single reference for how a vote, a progress bar or a confirmed date should look, in light and dark.",
+  designSystem: true,
+};
+
+// Third Approach card. Same as above: the copy lives here and overrides Sanity.
+const SYSTEM_THINKING_ITEM = {
+  title: "System thinking",
+  body: "Every screen in Tootoot reads from the same demand. One vote moves the trending list, the artist page and the map together, so fans always see one story.",
+  detail:
+    "A concert here has no date yet, only an artist, a city, a target and a count. I used those four things as the base of the whole product. Each screen shows them at a different size, from a pin on the map to a full page. When the count reaches the target, the color, the label and the next step change with it.",
+  systemThinking: true,
 };
 
 // ─── Block helpers ─────────────────────────────────────────────────────────────
@@ -214,7 +237,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
     : fallback.opportunitiesCards;
 
   const approachItems: ApproachItem[] = (sd?.approach ?? fallback.approach).map(
-    (item, i) => (i === 0 ? { ...item, deepDive: SIMPLIFIED_FLOWS_DEEP_DIVE } : item)
+    (item, i) => {
+      // The title is set here because the one in Sanity ends in a stray "1".
+      if (i === 0)
+        return { ...item, title: "Simplified user flows", deepDive: SIMPLIFIED_FLOWS_DEEP_DIVE };
+      if (i === 1) return { ...item, ...DESIGN_SYSTEM_ITEM };
+      if (i === 2) return { ...item, ...SYSTEM_THINKING_ITEM };
+      return item;
+    }
   );
 
   const impactIntro = sd?.impact
@@ -300,15 +330,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
               <div className="w-full max-w-4xl border-t border-white/10 mt-4 pt-8">
                 <div className="grid grid-cols-3 gap-8">
                   <div>
-                    <p className="text-3xl md:text-4xl font-light text-white">+30%</p>
+                    <p className="text-3xl md:text-[56px] md:leading-[49.5px] font-light text-white">+30%</p>
                     <p className="text-sm text-white/60 mt-1">increased artist income</p>
                   </div>
                   <div>
-                    <p className="text-3xl md:text-4xl font-light text-white">70%</p>
+                    <p className="text-3xl md:text-[56px] md:leading-[49.5px] font-light text-white">70%</p>
                     <p className="text-sm text-white/60 mt-1">vote-to-ticket</p>
                   </div>
                   <div>
-                    <p className="text-3xl md:text-4xl font-light text-white">90%</p>
+                    <p className="text-3xl md:text-[56px] md:leading-[49.5px] font-light text-white">90%</p>
                     <p className="text-sm text-white/60 mt-1">revenue from live</p>
                   </div>
                 </div>
@@ -370,10 +400,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
               </div>
             </FadeUp>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {(opportunitiesCards || []).map((item, i) => (
                 <FadeUp key={item.key} delay={i * 70}>
-                  <div className="bg-[#fafaf9] p-7 h-full flex flex-col gap-5">
+                  <div className="bg-white p-7 h-full flex flex-col gap-4">
                     <span className="text-xs text-[#6b7280] font-mono tracking-wider">
                       {String(i + 1).padStart(2, "0")}
                     </span>
