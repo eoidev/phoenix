@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import DesignSystemContent from "./DesignSystemContent";
 import Goals from "./Goals";
+import SystemThinkingContent from "./SystemThinkingContent";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -35,6 +36,7 @@ export type ApproachItem = {
   images?: string[];
   deepDive?: DeepDive;
   designSystem?: boolean;
+  systemThinking?: boolean;
 };
 
 // ─── Icons ───────────────────────────────────────────────────────────────────
@@ -267,6 +269,7 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
             )}
             {item.deepDive && <DeepDiveContent item={item} />}
             {item.designSystem && <DesignSystemContent />}
+            {item.systemThinking && <SystemThinkingContent />}
           </article>
         ))}
       </div>

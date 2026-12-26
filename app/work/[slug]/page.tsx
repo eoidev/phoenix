@@ -77,6 +77,15 @@ const DESIGN_SYSTEM_ITEM = {
   designSystem: true,
 };
 
+// Third Approach card. Same as above: the copy lives here and overrides Sanity.
+const SYSTEM_THINKING_ITEM = {
+  title: "System thinking",
+  body: "Every screen in Tootoot reads from the same demand. One vote moves the trending list, the artist page and the map together, so fans always see one story.",
+  detail:
+    "A concert here has no date yet, only an artist, a city, a target and a count. I used those four things as the base of the whole product. Each screen shows them at a different size, from a pin on the map to a full page. When the count reaches the target, the color, the label and the next step change with it.",
+  systemThinking: true,
+};
+
 // ─── Block helpers ─────────────────────────────────────────────────────────────
 
 function blockText(b: Block): string {
@@ -233,6 +242,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       if (i === 0)
         return { ...item, title: "Simplified user flows", deepDive: SIMPLIFIED_FLOWS_DEEP_DIVE };
       if (i === 1) return { ...item, ...DESIGN_SYSTEM_ITEM };
+      if (i === 2) return { ...item, ...SYSTEM_THINKING_ITEM };
       return item;
     }
   );
