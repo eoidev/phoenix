@@ -7,6 +7,7 @@ import FadeUp from "../../components/FadeUp";
 import ApproachDeepDive, { type DeepDive } from "../../components/ApproachDeepDive";
 import Footer from "../../components/Footer";
 import SectionNav from "../../components/SectionNav";
+import TootootFlow from "../../components/TootootFlow";
 import { getProjectBySlug } from "../../../sanity/queries";
 
 type Params = Promise<{ slug: string }>;
@@ -473,37 +474,19 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <section id="outputs" className="border-t border-[#e5eaeb] py-24">
           <div className="max-w-6xl mx-auto px-6">
             <FadeUp>
-              <div className="flex items-end justify-between mb-12 pb-6 border-b border-[#e5eaeb]">
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-[#6b7280] mb-2">
-                    Gallery
-                  </p>
-                  <h2 className="text-3xl font-light text-[#1a1a1a]">
-                    Glimpse of Outputs
-                  </h2>
-                </div>
+              <div className="mb-8">
+                <p className="text-xs uppercase tracking-widest text-[#6b7280] mb-2">
+                  Gallery
+                </p>
+                <h2 className="text-3xl font-light text-[#1a1a1a]">
+                  Glimpse of Outputs
+                </h2>
               </div>
             </FadeUp>
 
-            {/* 3-col screen gallery */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[
-                { src: "/tootoot-screen-1.jpg", alt: "Tootoot — Artist page with demand CTA" },
-                { src: "/tootoot-screen-2.jpg", alt: "Tootoot — Add your tootoot demand form" },
-                { src: "/tootoot-screen-3.jpg", alt: "Tootoot — Event detail with buy tickets" },
-              ].map((screen, i) => (
-                <FadeUp key={screen.src} delay={i * 80}>
-                  <div className="relative overflow-hidden bg-[#fafaf9]" style={{ aspectRatio: "373/765" }}>
-                    <Image
-                      src={screen.src}
-                      alt={screen.alt}
-                      fill
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </FadeUp>
-              ))}
-            </div>
+            <FadeUp>
+              <TootootFlow />
+            </FadeUp>
           </div>
         </section>
 
