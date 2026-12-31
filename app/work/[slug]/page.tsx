@@ -323,7 +323,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </section>
 
         {/* ── Visual showcase ── */}
-        <section className="relative py-28 overflow-hidden">
+        <section className="relative pt-28 pb-6 overflow-hidden">
           {/* Background: concert image or dark fallback */}
           {keyVisualUrl ? (
             <div className="absolute inset-0">
@@ -372,6 +372,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   </div>
                 ))}
               </div>
+              {/* Quote */}
+              <figure className="flex max-w-[876px] flex-col items-center gap-4 py-12 sm:px-4">
+                <blockquote className="text-2xl sm:text-3xl sm:leading-9 font-light text-white">
+                  “We&apos;re building a community of people who love going to concerts.”
+                </blockquote>
+                <figcaption className="text-lg font-medium leading-[29.25px] text-white/60">
+                  Michal Švihra, co-founder of Tootoot
+                </figcaption>
+              </figure>
             </div>
           </FadeUp>
         </section>
