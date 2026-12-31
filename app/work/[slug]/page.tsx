@@ -481,7 +481,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {(impactCards || []).map((item, i) => (
                 <FadeUp key={item.key} delay={i * 70}>
-                  <div className="bg-[#fafaf9] p-8 h-full flex flex-col gap-5">
+                  <div className="bg-white p-8 h-full flex flex-col gap-5">
                     <span className="text-xs text-[#6b7280] font-mono tracking-wider">
                       {String(i + 1).padStart(2, "0")}
                     </span>
