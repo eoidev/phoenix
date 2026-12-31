@@ -230,7 +230,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const description = sd?.description ?? fallback.description;
   const tags: string[] = sd?.tags ?? fallback.tags;
   const keyVisualUrl = sd?.keyVisualUrl ?? null;
-  const platformConceptText = sd?.platformConceptText ?? null;
+  // The line break in the Sanity text is a U+2028, which browsers don't render.
+  const platformConceptText = sd?.platformConceptText?.replace(/\u2028/g, "\n") ?? null;
   // Platform concept phones, exported from the Figma "Visual Showcase" frame.
   // These are static files and take precedence over the screen1-3 images in Sanity.
   const screens = [
@@ -360,12 +361,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 </div>
               </div>
               {platformConceptText && (
-                <p className="text-lg text-white leading-relaxed max-w-2xl mt-4">
+                <p className="text-lg text-white leading-relaxed max-w-4xl mt-4 sm:whitespace-pre-line">
                   {platformConceptText}
                 </p>
               )}
               {/* 3 phone screenshots */}
-              <div className="flex flex-col lg:flex-row gap-6 lg:gap-32 mt-2">
+              <div className="flex flex-col lg:flex-row gap-6 lg:gap-32 mt-6">
                 {screens.map((screen) => (
                   <div key={screen.src} className="relative w-[241px] h-[543px] shrink-0">
                     <Image src={screen.src} alt={screen.alt} fill sizes="241px" className="object-contain" />
