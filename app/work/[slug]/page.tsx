@@ -96,6 +96,15 @@ const USER_FLOW_ITEM = {
   userFlow: true,
 };
 
+// Fifth Approach card. Same as above: the copy lives here and overrides Sanity.
+const UNCERTAINTY_ITEM = {
+  title: "Design for uncertainty",
+  body: "Fans vote for concerts that may never happen. I designed the wait, so people always know what is certain, what is not, and what comes next.",
+  detail:
+    "Until a promoter says yes, all we have is a number. So wherever fans vote, the app says two things in plain words: no show is booked yet, and nothing is charged. It never hints at a date it does not have, and if the answer is no, fans hear that too.",
+  uncertainty: true,
+};
+
 // ─── Block helpers ─────────────────────────────────────────────────────────────
 
 function blockText(b: Block): string {
@@ -254,6 +263,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       if (i === 1) return { ...item, ...DESIGN_SYSTEM_ITEM };
       if (i === 2) return { ...item, ...SYSTEM_THINKING_ITEM };
       if (i === 3) return { ...item, ...USER_FLOW_ITEM };
+      if (i === 4) return { ...item, ...UNCERTAINTY_ITEM };
       return item;
     }
   );

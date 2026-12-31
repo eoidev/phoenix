@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Note, Tiles, openSans } from "./ApproachParts";
 import Goals from "./Goals";
+import { Count, LINE, ProgressBar, StatusPill, type Status } from "./TootootParts";
 
 const GOALS = [
   "Keep one count across every screen",
@@ -28,44 +29,6 @@ const TILES = [
 ];
 
 // ─── Tootoot app UI, redrawn from the app's components ───────────────────────
-
-const STATUS_STYLES = {
-  Gathering: "bg-[#0089cf1a] border-[#0272ac59] text-[#0272ac]",
-  "Demand met": "bg-[#a87a001f] border-[#966c0061] text-[#856000]",
-  Confirmed: "bg-[#26af611f] border-[#0e7c444d] text-[#0e7c44]",
-  "On sale": "bg-[#26af61] border-transparent text-white",
-  Expired: "bg-[#e84b3a1a] border-[#c4352466] text-[#c43524]",
-};
-
-type Status = keyof typeof STATUS_STYLES;
-
-function StatusPill({ status }: { status: Status }) {
-  return (
-    <span
-      className={`inline-block shrink-0 rounded-full border bg-clip-padding px-[9px] py-[5px] text-[9px] font-bold leading-[11px] tracking-[0.12em] uppercase whitespace-nowrap ${STATUS_STYLES[status]}`}
-    >
-      {status}
-    </span>
-  );
-}
-
-function ProgressBar() {
-  return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-[#141a181f]">
-      <div className="h-full w-[65%] rounded-full bg-linear-to-r from-[#1e9c55] to-[#33d577]" />
-    </div>
-  );
-}
-
-function Count({ after }: { after: string }) {
-  return (
-    <div className="flex items-center gap-1.5">
-      <Image src="/tootoot/icons/tootoot.svg" alt="" width={20} height={20} unoptimized />
-      <span className="text-[13px] font-bold leading-4 text-[#111614]">3,234</span>
-      <span className="text-xs leading-4 text-[#141a18bd]">{after}</span>
-    </div>
-  );
-}
 
 const PINS = [
   { city: "London", count: "3.2k", color: "bg-[#26af61] text-white" },
@@ -95,7 +58,7 @@ const SCREENS: { label: string; card: ReactNode }[] = [
             <StatusPill status="Gathering" />
           </div>
           <ProgressBar />
-          <Count after="· 1,766 to go" />
+          <Count value="3,234" after="· 1,766 to go" />
         </div>
       </div>
     ),
@@ -113,7 +76,7 @@ const SCREENS: { label: string; card: ReactNode }[] = [
         </div>
         <ProgressBar />
         <div className="flex items-center justify-between gap-2">
-          <Count after="of 5,000" />
+          <Count value="3,234" after="of 5,000" />
           <p className="text-xs font-semibold leading-4 text-[#141a18bd]">1,766 to go</p>
         </div>
       </div>
@@ -146,8 +109,6 @@ const SCREENS: { label: string; card: ReactNode }[] = [
     ),
   },
 ];
-
-const LINE = "absolute bg-[#141a1857]";
 
 /**
  * One vote on the left, four screens on the right, joined by a line. --arm is the
