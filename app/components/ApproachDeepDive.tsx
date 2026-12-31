@@ -5,6 +5,7 @@ import Image from "next/image";
 import DesignSystemContent from "./DesignSystemContent";
 import Goals from "./Goals";
 import SystemThinkingContent from "./SystemThinkingContent";
+import UserFlowContent from "./UserFlowContent";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -37,6 +38,7 @@ export type ApproachItem = {
   deepDive?: DeepDive;
   designSystem?: boolean;
   systemThinking?: boolean;
+  userFlow?: boolean;
 };
 
 // ─── Icons ───────────────────────────────────────────────────────────────────
@@ -270,6 +272,7 @@ export default function ApproachDeepDive({ items }: { items: ApproachItem[] }) {
             {item.deepDive && <DeepDiveContent item={item} />}
             {item.designSystem && <DesignSystemContent />}
             {item.systemThinking && <SystemThinkingContent />}
+            {item.userFlow && <UserFlowContent />}
           </article>
         ))}
       </div>

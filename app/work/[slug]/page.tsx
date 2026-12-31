@@ -87,6 +87,15 @@ const SYSTEM_THINKING_ITEM = {
   systemThinking: true,
 };
 
+// Fourth Approach card. The copy lives here because Sanity has no detail text for it.
+const USER_FLOW_ITEM = {
+  title: "Bridging exploration and action",
+  body: "Special attention was given to connecting browsing behavior (exploring artists/events) with meaningful actions (supporting or attending events).",
+  detail:
+    "I introduced persistent contextual CTAs that surfaced at natural pause points in the browsing experience, without feeling interruptive. Progress indicators on artist pages showed how close an event was to being confirmed — a low-effort but emotionally resonant nudge to take action.",
+  userFlow: true,
+};
+
 // ─── Block helpers ─────────────────────────────────────────────────────────────
 
 function blockText(b: Block): string {
@@ -244,6 +253,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         return { ...item, title: "Simplified user flows", deepDive: SIMPLIFIED_FLOWS_DEEP_DIVE };
       if (i === 1) return { ...item, ...DESIGN_SYSTEM_ITEM };
       if (i === 2) return { ...item, ...SYSTEM_THINKING_ITEM };
+      if (i === 3) return { ...item, ...USER_FLOW_ITEM };
       return item;
     }
   );
