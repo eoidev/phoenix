@@ -61,11 +61,6 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
       imageHeight: 1748,
     },
   ],
-  quote: {
-    text: "“We're building a community of people who love going to concerts.”",
-    author: "Michal Švihra",
-    role: "co-founder of Tootoot",
-  },
 };
 
 // Copy for the second Approach item. Replaces the title and text from Sanity;
@@ -85,6 +80,24 @@ const SYSTEM_THINKING_ITEM = {
   detail:
     "A concert here has no date yet, only an artist, a city, a target and a count. I used those four things as the base of the whole product. Each screen shows them at a different size, from a pin on the map to a full page. When the count reaches the target, the color, the label and the next step change with it.",
   systemThinking: true,
+};
+
+// Fourth Approach card. The copy lives here because Sanity has no detail text for it.
+const USER_FLOW_ITEM = {
+  title: "Bridging exploration and action",
+  body: "Special attention was given to connecting browsing behavior (exploring artists/events) with meaningful actions (supporting or attending events).",
+  detail:
+    "I introduced persistent contextual CTAs that surfaced at natural pause points in the browsing experience, without feeling interruptive. Progress indicators on artist pages showed how close an event was to being confirmed — a low-effort but emotionally resonant nudge to take action.",
+  userFlow: true,
+};
+
+// Fifth Approach card. Same as above: the copy lives here and overrides Sanity.
+const UNCERTAINTY_ITEM = {
+  title: "Design for uncertainty",
+  body: "Fans vote for concerts that may never happen. I designed the wait, so people always know what is certain, what is not, and what comes next.",
+  detail:
+    "Until a promoter says yes, all we have is a number. So wherever fans vote, the app says two things in plain words: no show is booked yet, and nothing is charged. It never hints at a date it does not have, and if the answer is no, fans hear that too.",
+  uncertainty: true,
 };
 
 // ─── Block helpers ─────────────────────────────────────────────────────────────
@@ -217,7 +230,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const description = sd?.description ?? fallback.description;
   const tags: string[] = sd?.tags ?? fallback.tags;
   const keyVisualUrl = sd?.keyVisualUrl ?? null;
-  const platformConceptText = sd?.platformConceptText ?? null;
+  // The line break in the Sanity text is a U+2028, which browsers don't render.
+  const platformConceptText = sd?.platformConceptText?.replace(/\u2028/g, "\n") ?? null;
   // Platform concept phones, exported from the Figma "Visual Showcase" frame.
   // These are static files and take precedence over the screen1-3 images in Sanity.
   const screens = [
@@ -244,6 +258,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
         return { ...item, title: "Simplified user flows", deepDive: SIMPLIFIED_FLOWS_DEEP_DIVE };
       if (i === 1) return { ...item, ...DESIGN_SYSTEM_ITEM };
       if (i === 2) return { ...item, ...SYSTEM_THINKING_ITEM };
+      if (i === 3) return { ...item, ...USER_FLOW_ITEM };
+      if (i === 4) return { ...item, ...UNCERTAINTY_ITEM };
       return item;
     }
   );
@@ -308,7 +324,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </section>
 
         {/* ── Visual showcase ── */}
-        <section className="relative py-28 overflow-hidden">
+        <section className="relative pt-28 pb-6 overflow-hidden">
           {/* Background: concert image or dark fallback */}
           {keyVisualUrl ? (
             <div className="absolute inset-0">
@@ -345,18 +361,27 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 </div>
               </div>
               {platformConceptText && (
-                <p className="text-lg text-white leading-relaxed max-w-2xl mt-4">
+                <p className="text-lg text-white leading-relaxed max-w-4xl mt-4 sm:whitespace-pre-line">
                   {platformConceptText}
                 </p>
               )}
               {/* 3 phone screenshots */}
-              <div className="flex flex-col lg:flex-row gap-6 lg:gap-32 mt-2">
+              <div className="flex flex-col lg:flex-row gap-6 lg:gap-32 mt-6">
                 {screens.map((screen) => (
                   <div key={screen.src} className="relative w-[241px] h-[543px] shrink-0">
                     <Image src={screen.src} alt={screen.alt} fill sizes="241px" className="object-contain" />
                   </div>
                 ))}
               </div>
+              {/* Quote */}
+              <figure className="flex max-w-[876px] flex-col items-center gap-4 py-12 sm:px-4">
+                <blockquote className="text-2xl sm:text-3xl sm:leading-9 font-light text-white">
+                  “We&apos;re building a community of people who love going to concerts.”
+                </blockquote>
+                <figcaption className="text-lg font-medium leading-[29.25px] text-white/60">
+                  Michal Švihra, co-founder of Tootoot
+                </figcaption>
+              </figure>
             </div>
           </FadeUp>
         </section>
@@ -456,7 +481,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {(impactCards || []).map((item, i) => (
                 <FadeUp key={item.key} delay={i * 70}>
-                  <div className="bg-[#fafaf9] p-8 h-full flex flex-col gap-5">
+                  <div className="bg-white p-8 h-full flex flex-col gap-5">
                     <span className="text-xs text-[#6b7280] font-mono tracking-wider">
                       {String(i + 1).padStart(2, "0")}
                     </span>
