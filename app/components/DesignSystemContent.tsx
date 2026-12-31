@@ -103,7 +103,7 @@ export default function DesignSystemContent() {
         {ICONS.map((icon) => (
           <li key={icon.file} className="flex flex-col items-center gap-4">
             <Image src={`/tootoot/icons/${icon.file}.svg`} alt="" width={44} height={44} unoptimized />
-            <span className="text-base font-medium leading-[26px] text-[#6b7280]">{icon.label}</span>
+            <span className="text-sm font-medium leading-[22.75px] text-[#6b7280]">{icon.label}</span>
           </li>
         ))}
       </ul>
