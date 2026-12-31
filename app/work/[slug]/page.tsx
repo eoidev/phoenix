@@ -61,11 +61,6 @@ const SIMPLIFIED_FLOWS_DEEP_DIVE: DeepDive = {
       imageHeight: 1748,
     },
   ],
-  quote: {
-    text: "“We're building a community of people who love going to concerts.”",
-    author: "Michal Švihra",
-    role: "co-founder of Tootoot",
-  },
 };
 
 // Copy for the second Approach item. Replaces the title and text from Sanity;

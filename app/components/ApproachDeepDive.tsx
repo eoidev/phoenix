@@ -26,7 +26,6 @@ export type DeepDive = {
   statImage: string;
   highlights: string[];
   flow: DeepDiveFlow[];
-  quote: { text: string; author: string; role: string };
 };
 
 export type ApproachItem = {
@@ -157,17 +156,6 @@ function DeepDiveContent({ item }: { item: ApproachItem }) {
           </div>
         ))}
       </div>
-
-      {/* Quote */}
-      <figure className="flex flex-col items-center gap-8 py-12 text-center">
-        <blockquote className="max-w-[844px] px-4 text-2xl sm:text-3xl md:text-[36px] md:leading-[49.5px] font-light leading-snug text-[#64748d]">
-          {dd.quote.text}
-        </blockquote>
-        <figcaption className="px-4 text-lg font-medium leading-7 text-[#061b31]">
-          {dd.quote.author}
-          <span className="text-[#50617a]">, {dd.quote.role}</span>
-        </figcaption>
-      </figure>
     </>
   );
 }
